@@ -1,4 +1,4 @@
-# AI Heart Disease Prediction System - Project Report
+# AI Heart Disease Prediction System
 
 Project Report PDF: [Download the PDF version](./docs/AI_Heart_Disease_Project_Report.pdf)
 

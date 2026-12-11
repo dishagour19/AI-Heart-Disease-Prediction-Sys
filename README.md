@@ -443,13 +443,42 @@ This project is licensed under the **MIT License**. You may use, copy, modify an
 
 ## 🤝 Contributing
 
-Contributions are welcome! Please follow these steps:
+Contributions are welcome! If you would like to improve the AI Heart Disease Prediction System, fix bugs, enhance the user interface, or add new features, feel free to contribute.
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+### How to Contribute
+
+1. **Fork** this repository.
+2. **Clone** your fork:
+   ```bash
+   git clone https://github.com/your-username/AI-Heart-Disease-Prediction.git
+   ```
+3. **Create a new branch:**
+   ```bash
+   git checkout -b feature/your-feature-name
+   ```
+4. Make your changes and test them properly.
+5. **Commit your changes:**
+   ```bash
+   git commit -m "Add: describe your changes"
+   ```
+6. **Push your branch:**
+   ```bash
+   git push origin feature/your-feature-name
+   ```
+7. Open a **Pull Request** with a clear description of your changes.
+
+### Contribution Guidelines
+
+- Write clean, readable, and maintainable code.
+- Follow the existing project structure and coding style.
+- Test your changes before submitting a pull request.
+- Clearly describe bug fixes and new features.
+- Do not include sensitive information, credentials, or personal data.
+- Avoid making unsupported medical or diagnostic claims.
+
+For major changes, please open an issue first to discuss what you would like to change.
+
+Thank you for helping improve this project! ❤️
 
 ## 📧 Support
 

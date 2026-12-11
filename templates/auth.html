@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Access | AI Heart Disease Prediction System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='auth.css') }}" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body class="auth-body" data-active-view="{{ active_view }}">
+  <div class="auth-grid"></div>
+  <div class="auth-glow auth-glow-left"></div>
+  <div class="auth-glow auth-glow-right"></div>
+
+  <main class="auth-shell">
+    <section class="auth-brand-panel">
+      <div class="brand-badge">Secure Clinical Access</div>
+      <h1>AI Heart Disease Prediction System</h1>
+      <p class="brand-subtitle">A protected, high-tech workspace for predictive screening, explainability insights, and downloadable patient reports.</p>
+
+      <div class="brand-stack">
+        <div class="brand-card">
+          <span class="brand-label">Intelligent Screening</span>
+          <strong>Real-time risk probability, confidence scoring, and explainability.</strong>
+        </div>
+        <div class="brand-card">
+          <span class="brand-label">Protected Workflow</span>
+          <strong>Mobile-number authentication with OTP-based password recovery.</strong>
+        </div>
+        <div class="brand-card">
+          <span class="brand-label">Clinical Handoff</span>
+          <strong>Post-prediction action plans and downloadable doctor-ready PDF reports.</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-panel-head">
+        <div>
+          <span class="panel-kicker">Cyber Medical Access</span>
+          <h2>Authentication Console</h2>
+        </div>
+        <div class="auth-tabs">
+          <button class="auth-tab" type="button" data-auth-target="login">Login</button>
+          <button class="auth-tab" type="button" data-auth-target="signup">Sign Up</button>
+        </div>
+      </div>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flash-stack">
+            {% for category, message in messages %}
+              <div class="flash-message flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      <form class="auth-form" data-auth-view="login" action="{{ url_for('login') }}" method="post">
+        <div class="form-copy">
+          <h3>Welcome back</h3>
+          <p>Log in with your registered mobile number to access the patient workspace.</p>
+        </div>
+
+        <label class="input-group">
+          <span>Mobile Number</span>
+          <input type="tel" name="mobile" value="{{ form_data.get('mobile', '') }}" maxlength="10" pattern="\d{10}" inputmode="numeric" autocomplete="tel" placeholder="Enter 10-digit mobile number" required />
+        </label>
+
+        <label class="input-group">
+          <span>Password</span>
+          <input type="password" name="password" autocomplete="current-password" placeholder="Enter your password" required />
+        </label>
+        <p class="input-hint">Use the mobile number and password from your secure signup profile.</p>
+
+        <div class="auth-row">
+          <label class="toggle-wrap">
+            <input type="checkbox" name="remember_me" />
+            <span class="toggle-slider"></span>
+            <span>Remember Me</span>
+          </label>
+          <button class="text-link" type="button" data-auth-target="reset_request">Forgot Password?</button>
+        </div>
+
+        <button class="auth-submit" type="submit">Access Dashboard</button>
+        <p class="auth-switch-copy">New here? <button class="text-link inline-link" type="button" data-auth-target="signup">Create your account</button></p>
+      </form>
+
+      <form class="auth-form" data-auth-view="signup" action="{{ url_for('signup') }}" method="post">
+        <div class="form-copy">
+          <h3>Create secure access</h3>
+          <p>Register once using your mobile number as the primary identity for this system.</p>
+        </div>
+
+        <label class="input-group">
+          <span>Full Name</span>
+          <input type="text" name="full_name" value="{{ form_data.get('full_name', '') }}" autocomplete="name" placeholder="Enter full name" required />
+        </label>
+
+        <label class="input-group">
+          <span>Mobile Number</span>
+          <input type="tel" name="mobile" value="{{ form_data.get('mobile', '') }}" maxlength="10" pattern="\d{10}" inputmode="numeric" autocomplete="tel" placeholder="Enter 10-digit mobile number" required />
+        </label>
+
+        <label class="input-group">
+          <span>Password</span>
+          <input type="password" name="password" autocomplete="new-password" placeholder="Use 8+ chars with upper, lower, number, symbol" required />
+        </label>
+        <p class="input-hint">Strong passwords include at least 8 characters with uppercase, lowercase, a number, and a symbol.</p>
+
+        <label class="checkbox-wrap">
+          <input type="checkbox" name="terms" />
+          <span>I agree to the Terms and Conditions and understand this is a decision-support tool, not a diagnosis.</span>
+        </label>
+
+        <button class="auth-submit" type="submit">Create Account</button>
+        <p class="auth-switch-copy">Already registered? <button class="text-link inline-link" type="button" data-auth-target="login">Go to login</button></p>
+      </form>
+
+      <form class="auth-form" data-auth-view="reset_request" action="{{ url_for('send_reset_code') }}" method="post">
+        <div class="form-copy">
+          <h3>Forgot your password?</h3>
+          <p>Enter your registered mobile number to simulate an OTP reset workflow.</p>
+        </div>
+
+        <label class="input-group">
+          <span>Mobile Number</span>
+          <input type="tel" name="mobile" value="{{ form_data.get('mobile', '') }}" maxlength="10" pattern="\d{10}" inputmode="numeric" autocomplete="tel" placeholder="Enter 10-digit mobile number" required />
+        </label>
+        <p class="input-hint">A demo 6-digit OTP will be generated and shown in the secure message area.</p>
+
+        <button class="auth-submit" type="submit">Send Reset Code</button>
+        <p class="auth-switch-copy"><button class="text-link inline-link" type="button" data-auth-target="login">Back to login</button></p>
+      </form>
+
+      <form class="auth-form" data-auth-view="reset_confirm" action="{{ url_for('reset_password') }}" method="post">
+        <div class="form-copy">
+          <h3>Reset with OTP</h3>
+          <p>Enter the 6-digit code sent to your mobile number, then choose a new secure password.</p>
+        </div>
+
+        <label class="input-group">
+          <span>Mobile Number</span>
+          <input type="tel" name="mobile" value="{{ reset_mobile or form_data.get('mobile', '') }}" maxlength="10" pattern="\d{10}" inputmode="numeric" autocomplete="tel" placeholder="Enter 10-digit mobile number" required />
+        </label>
+
+        <label class="input-group">
+          <span>6-Digit Reset Code</span>
+          <input type="text" name="code" maxlength="6" pattern="\d{6}" inputmode="numeric" autocomplete="one-time-code" placeholder="Enter OTP code" required />
+        </label>
+
+        <label class="input-group">
+          <span>New Password</span>
+          <input type="password" name="new_password" autocomplete="new-password" placeholder="Create a new secure password" required />
+        </label>
+        <p class="input-hint">Reset codes expire quickly, so update the password as soon as you receive the OTP.</p>
+
+        <button class="auth-submit" type="submit">Update Password</button>
+        <p class="auth-switch-copy">
+          <button class="text-link inline-link" type="button" data-auth-target="reset_request">Request another code</button>
+          <span class="divider-dot"></span>
+          <button class="text-link inline-link" type="button" data-auth-target="login">Back to login</button>
+        </p>
+      </form>
+
+      <div class="auth-panel-foot">
+        <span class="security-dot"></span>
+        Protected by encrypted credential storage, mobile-first identity, and guided password recovery.
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='auth.js') }}"></script>
+</body>
+</html>

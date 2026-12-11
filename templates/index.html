@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Heart Disease Prediction Workspace</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body class="workspace-body" data-user-name="{{ user['full_name'] }}" data-user-mobile="{{ user['mobile'] }}">
+  <canvas id="particle-canvas"></canvas>
+
+  <div class="workspace-shell">
+    <header class="workspace-topbar">
+      <div class="workspace-brand">
+        <span class="workspace-kicker">Secure Clinical Workspace</span>
+        <h1>AI Heart Disease Prediction System</h1>
+        <p>Authenticated prediction console for patient intake, explainable AI insights, trend tracking, and doctor-ready reporting.</p>
+      </div>
+
+      <div class="workspace-actions">
+        <div class="user-chip">
+          <span class="user-chip-label">Signed In</span>
+          <strong>{{ user['full_name'] }}</strong>
+          <span>{{ user['mobile'] }}</span>
+        </div>
+        <a class="logout-link" href="{{ url_for('logout') }}">Logout</a>
+      </div>
+    </header>
+
+    <section class="workspace-overview">
+      <div class="workspace-copy">
+        <span class="overview-tag">Patient Intake to Action Plan</span>
+        <h2>Complete the patient inputs to unlock a managed prediction dashboard.</h2>
+        <p>The workspace now tracks risk history over time, highlights healthy benchmark zones during intake, lets you test safer what-if scenarios, and prepares a downloadable PDF for clinical handoff.</p>
+      </div>
+
+      <div class="workspace-metrics">
+        <article class="metric-card">
+          <span class="metric-label">Authenticated Profile</span>
+          <strong>{{ user['full_name'] }}</strong>
+          <small>Predictions are tied to your secure account so progress remains visible over time.</small>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">My Progress</span>
+          <strong>Risk trend stored automatically</strong>
+          <small>Each submitted prediction updates the month-to-month chart for this patient profile.</small>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Doctor Handoff</span>
+          <strong>PDF Report Export</strong>
+          <small>Includes patient details, current risk, specific requirements, and follow-up questions.</small>
+        </article>
+      </div>
+    </section>
+
+    <div class="workspace-alert" id="workspace-alert" hidden></div>
+
+    <main class="dashboard" id="analysis">
+      <aside class="panel input-panel" id="input-panel">
+        <div class="input-panel-accent" aria-hidden="true"></div>
+
+        <div class="panel-header intake-header">
+          <div class="panel-icon">MD</div>
+          <div>
+            <h2 class="panel-title">Patient Data Input</h2>
+            <p class="panel-sub">Enter the clinical parameters to generate a guided prediction</p>
+          </div>
+          <div class="panel-status"><span class="status-dot active"></span>READY</div>
+        </div>
+
+        <section class="intake-form-shell">
+          <div class="intake-form-head">
+            <div>
+              <span class="goal-kicker">Clinical Intake Fields</span>
+              <p>Complete the patient profile before launching the prediction dashboard.</p>
+            </div>
+            <span class="input-count">13 Signals</span>
+          </div>
+
+          <section class="critical-alert intake-alert" id="critical-alert" hidden>
+            <div class="critical-head">
+              <div>
+                <span class="critical-kicker">Emergency Red Flag</span>
+                <h3>Critical-range values detected</h3>
+              </div>
+              <a class="emergency-btn" href="tel:911">Call 911</a>
+            </div>
+            <p class="critical-copy">Values detected are in a critical range. Please contact emergency services or a doctor immediately.</p>
+            <ul class="critical-list" id="critical-list"></ul>
+          </section>
+
+          <div class="form-grid">
+          <div class="field-group field-span-2">
+            <label class="field-label">Age <span class="field-unit">years</span><span class="tooltip-icon" title="Age changes the comparison baseline and overall risk context. It is not a lifestyle target, but it helps the model compare you with similar patient profiles.">?</span></label>
+            <div class="slider-container">
+              <input type="range" id="age" min="20" max="80" value="54" class="slider" oninput="syncInput(this,'age-val')" />
+              <input type="number" id="age-val" value="54" min="20" max="80" class="num-input" oninput="syncSlider(this,'age')" />
+            </div>
+            <div class="range-readout neutral">Age sets the screening context and healthy benchmark comparisons.</div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Sex <span class="tooltip-icon" title="Biological sex can shift typical cardiovascular patterns in the model and helps personalize comparison benchmarks.">?</span></label>
+            <div class="btn-toggle-group">
+              <button class="btn-toggle active" type="button" onclick="setToggle(this,'sex',1)">Male</button>
+              <button class="btn-toggle" type="button" onclick="setToggle(this,'sex',0)">Female</button>
+            </div>
+            <input type="hidden" id="sex" value="1" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Chest Pain Type <span class="tooltip-icon" title="Different chest pain patterns can hint at different levels of coronary stress and are one of the strongest clues in many heart-risk models.">?</span></label>
+            <select id="cp" class="select-input">
+              <option value="0" selected>0 - Typical Angina</option>
+              <option value="1">1 - Atypical Angina</option>
+              <option value="2">2 - Non-Anginal Pain</option>
+              <option value="3">3 - Asymptomatic</option>
+            </select>
+          </div>
+
+          <div class="field-group field-span-2">
+            <label class="field-label">Resting BP <span class="field-unit">mmHg</span><span class="tooltip-icon" title="Higher resting blood pressure increases stress on arteries and the heart. A lower reading closer to the healthy range is usually safer.">?</span></label>
+            <div class="slider-container">
+              <input type="range" id="trestbps" min="90" max="200" value="130" class="slider" data-normal-min="90" data-normal-max="120" data-normal-label="Healthy zone: 90-120 mmHg" data-status-id="trestbps-status" oninput="syncInput(this,'trestbps-val')" />
+              <input type="number" id="trestbps-val" value="130" min="90" max="200" class="num-input" oninput="syncSlider(this,'trestbps')" />
+            </div>
+            <div class="range-readout" id="trestbps-status">Healthy zone: 90-120 mmHg</div>
+          </div>
+
+          <div class="field-group field-span-2">
+            <label class="field-label">Cholesterol <span class="field-unit">mg/dL</span><span class="tooltip-icon" title="Higher cholesterol can contribute to plaque buildup inside blood vessels and increase long-term cardiovascular strain.">?</span></label>
+            <div class="slider-container">
+              <input type="range" id="chol" min="100" max="600" value="250" class="slider" data-normal-min="125" data-normal-max="200" data-normal-label="Healthy zone: 125-200 mg/dL" data-status-id="chol-status" oninput="syncInput(this,'chol-val')" />
+              <input type="number" id="chol-val" value="250" min="100" max="600" class="num-input" oninput="syncSlider(this,'chol')" />
+            </div>
+            <div class="range-readout" id="chol-status">Healthy zone: 125-200 mg/dL</div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Fasting Blood Sugar <span class="tooltip-icon" title="Elevated fasting blood sugar can indicate metabolic stress that also affects heart and vessel health.">?</span></label>
+            <div class="btn-toggle-group">
+              <button class="btn-toggle active" type="button" onclick="setToggle(this,'fbs',0)">Normal (&lt;=120)</button>
+              <button class="btn-toggle" type="button" onclick="setToggle(this,'fbs',1)">High (&gt;120)</button>
+            </div>
+            <input type="hidden" id="fbs" value="0" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Resting ECG <span class="tooltip-icon" title="Resting ECG changes can reveal electrical or structural heart patterns that matter to risk scoring.">?</span></label>
+            <select id="restecg" class="select-input">
+              <option value="0" selected>0 - Normal</option>
+              <option value="1">1 - ST-T Abnormality</option>
+              <option value="2">2 - LV Hypertrophy</option>
+            </select>
+          </div>
+
+          <div class="field-group field-span-2">
+            <label class="field-label">Max Heart Rate <span class="field-unit">bpm</span><span class="tooltip-icon" title="Heart-rate response during exercise helps estimate cardiovascular resilience. Extremely high values should be reviewed carefully.">?</span></label>
+            <div class="slider-container">
+              <input type="range" id="thalach" min="60" max="220" value="150" class="slider" data-normal-min="120" data-normal-max="170" data-normal-label="Training-response zone: 120-170 bpm" data-status-id="thalach-status" oninput="syncInput(this,'thalach-val')" />
+              <input type="number" id="thalach-val" value="150" min="60" max="220" class="num-input" oninput="syncSlider(this,'thalach')" />
+            </div>
+            <div class="range-readout" id="thalach-status">Training-response zone: 120-170 bpm</div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Exercise Angina <span class="tooltip-icon" title="Chest discomfort triggered by activity can suggest reduced blood flow to the heart and is an important caution signal.">?</span></label>
+            <div class="btn-toggle-group">
+              <button class="btn-toggle active" type="button" onclick="setToggle(this,'exang',0)">No</button>
+              <button class="btn-toggle" type="button" onclick="setToggle(this,'exang',1)">Yes</button>
+            </div>
+            <input type="hidden" id="exang" value="0" />
+          </div>
+
+          <div class="field-group field-span-2">
+            <label class="field-label">ST Depression <span class="field-unit">oldpeak</span><span class="tooltip-icon" title="Higher ST depression can indicate stress-related ischemia during exercise testing. Lower values are usually more reassuring.">?</span></label>
+            <div class="slider-container">
+              <input type="range" id="oldpeak" min="0" max="6.2" step="0.1" value="1.0" class="slider" data-normal-min="0" data-normal-max="1.0" data-normal-label="Healthy zone: 0.0-1.0 oldpeak" data-status-id="oldpeak-status" oninput="syncInput(this,'oldpeak-val')" />
+              <input type="number" id="oldpeak-val" value="1.0" min="0" max="6.2" step="0.1" class="num-input" oninput="syncSlider(this,'oldpeak')" />
+            </div>
+            <div class="range-readout" id="oldpeak-status">Healthy zone: 0.0-1.0 oldpeak</div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">ST Slope <span class="tooltip-icon" title="The slope of the ST segment helps show how the heart responds to exertion and recovery.">?</span></label>
+            <select id="slope" class="select-input">
+              <option value="0" selected>0 - Upsloping</option>
+              <option value="1">1 - Flat</option>
+              <option value="2">2 - Downsloping</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Major Vessels <span class="field-unit">ca</span><span class="tooltip-icon" title="More major vessels affected on fluoroscopy can point to more significant coronary disease burden.">?</span></label>
+            <div class="slider-container">
+              <input type="range" id="ca" min="0" max="3" step="1" value="0" class="slider" data-normal-min="0" data-normal-max="1" data-normal-label="Healthy zone: 0-1 vessels" data-status-id="ca-status" oninput="syncInput(this,'ca-val')" />
+              <input type="number" id="ca-val" value="0" min="0" max="3" class="num-input" oninput="syncSlider(this,'ca')" />
+            </div>
+            <div class="range-readout" id="ca-status">Healthy zone: 0-1 vessels</div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Thalassemia <span class="tooltip-icon" title="This test result can affect how oxygen delivery and stress-test patterns are interpreted in the risk model.">?</span></label>
+            <select id="thal" class="select-input">
+              <option value="1" selected>1 - Normal</option>
+              <option value="2">2 - Fixed Defect</option>
+              <option value="3">3 - Reversible Defect</option>
+            </select>
+          </div>
+          </div>
+        </section>
+
+        <div class="input-action-bar">
+          <p>Review the highlighted intake values, then run the prediction to unlock the full dashboard and patient report.</p>
+          <button class="predict-btn" id="predict-btn" type="button" onclick="runPrediction()">
+            <span class="btn-icon">&hearts;</span>
+            <span class="btn-label" id="btn-label">PREDICT RISK</span>
+            <div class="btn-scan-line" id="btn-scan-line"></div>
+          </button>
+        </div>
+      </aside>
+
+      <aside class="panel result-panel" id="result-panel">
+        <div class="panel-header">
+          <div class="panel-icon">AI</div>
+          <div>
+            <h2 class="panel-title">AI Prediction Insights</h2>
+            <p class="panel-sub">Confidence, explainability, decision support, trend tracking, and doctor handoff</p>
+          </div>
+          <div class="panel-status"><span class="status-dot active"></span>LIVE</div>
+        </div>
+
+        <section class="history-card">
+          <div class="history-head">
+            <div>
+              <h3 class="section-heading">MY PROGRESS</h3>
+              <p class="history-copy">Risk probability is stored under your account so you can track whether lifestyle changes are lowering your score over time.</p>
+            </div>
+            <span class="wireframe-tag">Month-to-Month Trend</span>
+          </div>
+          <div class="history-grid">
+            <div class="history-chart-shell">
+              <canvas id="history-chart"></canvas>
+              <p class="history-empty" id="history-empty">No saved predictions yet. Your first completed prediction will appear here automatically.</p>
+            </div>
+            <div class="history-stats">
+              <div class="history-stat">
+                <span class="history-stat-label">Saved Predictions</span>
+                <strong id="history-count">0</strong>
+              </div>
+              <div class="history-stat">
+                <span class="history-stat-label">Latest Recorded Risk</span>
+                <strong id="history-latest">--%</strong>
+              </div>
+              <div class="history-stat">
+                <span class="history-stat-label">Trend Direction</span>
+                <strong id="history-trend">Awaiting data</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="support-rack">
+          <article class="workflow-card support-card">
+            <span class="goal-kicker">Managed Workflow</span>
+            <h3>Intake, review, and export from one dashboard.</h3>
+            <p>Complete the clinical intake on the left, review the AI insights here, and then generate the patient PDF once the prediction is ready.</p>
+            <div class="workflow-pill-row">
+              <span>Intake</span>
+              <span>AI Insights</span>
+              <span>PDF Export</span>
+            </div>
+          </article>
+
+          <section class="identity-card support-card">
+            <div class="identity-copy">
+              <span class="identity-kicker">Authenticated Patient Profile</span>
+              <strong id="report-patient-name">{{ user['full_name'] }}</strong>
+              <span id="report-patient-mobile">{{ user['mobile'] }}</span>
+            </div>
+            <p class="identity-note">The generated PDF uses the signed-in patient name together with the age and vitals captured in the intake form.</p>
+          </section>
+
+          <section class="doctor-finder-panel support-card">
+            <div class="doctor-finder-head">
+              <div>
+                <span class="identity-kicker">Professional Support</span>
+                <h3 class="finder-title">Nearby Cardiologists</h3>
+              </div>
+              <button class="secondary-btn" id="doctor-search-btn" type="button">Use My Location</button>
+            </div>
+            <p class="doctor-finder-copy" id="doctor-search-status">Use browser location to open nearby cardiologist searches in Google Maps or OpenStreetMap.</p>
+            <div class="doctor-links" id="doctor-links" hidden>
+              <a class="doctor-link" id="doctor-google-link" href="#" target="_blank" rel="noreferrer">Open in Google Maps</a>
+              <a class="doctor-link" id="doctor-osm-link" href="#" target="_blank" rel="noreferrer">Open in OpenStreetMap</a>
+            </div>
+          </section>
+        </section>
+
+        <div class="analysis-overlay" id="analysis-overlay" hidden>
+          <div class="analysis-spinner"></div>
+          <p class="analysis-title" id="analysis-title">Analyzing bio-data...</p>
+          <p class="analysis-copy" id="analysis-copy">Scanning patient vitals, correlating feature weights, and preparing explainability output.</p>
+        </div>
+
+        <div class="result-placeholder" id="result-placeholder">
+          <div class="placeholder-icon">AI</div>
+          <p>Prediction insights will appear here after analysis.</p>
+          <p class="placeholder-sub">Run a prediction to unlock the confidence score, explainability summary, risk outcome, what-if simulation, benchmark comparison, and doctor-ready PDF export.</p>
+        </div>
+
+        <div class="result-content" id="result-content" style="display:none;">
+          <div class="result-hero-grid">
+            <div class="risk-card result-item" id="risk-card">
+              <div class="section-heading">PREDICTED OUTCOME</div>
+              <div class="risk-icon" id="risk-icon">-</div>
+              <div class="risk-percentage-row">
+                <span class="risk-pct-label">RISK PROBABILITY</span>
+                <span class="risk-pct-value" id="risk-pct">0%</span>
+              </div>
+              <div class="risk-label-badge" id="risk-badge">ANALYZING...</div>
+              <p class="risk-recommendation" id="risk-recommendation"></p>
+            </div>
+
+            <section class="insight-card confidence-card result-item">
+              <div class="insight-head">
+                <h3 class="section-heading">CONFIDENCE SCORE</h3>
+                <div class="tooltip-cluster">
+                  <button class="info-button" type="button" aria-label="Confidence score information">i</button>
+                  <div class="info-tooltip">This represents the model's statistical certainty based on similar patient patterns and the submitted health inputs.</div>
+                </div>
+              </div>
+              <div class="confidence-gauge">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="confidence-track" cx="60" cy="60" r="48"></circle>
+                  <circle class="confidence-progress" id="confidence-progress" cx="60" cy="60" r="48"></circle>
+                </svg>
+                <div class="confidence-center">
+                  <span class="confidence-score-value" id="confidence-score-value">0%</span>
+                  <span class="confidence-score-label">Confidence</span>
+                </div>
+              </div>
+              <p class="confidence-caption" id="confidence-caption">The certainty score updates after you run a prediction.</p>
+            </section>
+
+            <section class="insight-card explain-card result-item">
+              <div class="insight-head">
+                <h3 class="section-heading">EXPLAINABILITY</h3>
+                <span class="wireframe-tag">Dynamic Summary</span>
+              </div>
+              <p class="explain-copy" id="explainability-text">Your risk score is primarily driven by your Blood Pressure levels. Improving this metric could lower your overall risk by 15%.</p>
+              <div class="explain-metrics">
+                <div class="explain-metric">
+                  <span class="explain-label">Primary Driver</span>
+                  <span class="explain-value" id="primary-driver">Blood Pressure</span>
+                </div>
+                <div class="explain-metric">
+                  <span class="explain-label">Estimated Impact</span>
+                  <span class="explain-value" id="impact-estimate">15%</span>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <section class="action-plan result-item" id="action-plan">
+            <div class="action-plan-head">
+              <div>
+                <h3 class="section-heading">WHAT'S NEXT</h3>
+                <p class="action-plan-sub">Actionable recommendations tailored to your current heart-risk profile.</p>
+              </div>
+              <span class="wireframe-tag">Post-Prediction Action Plan</span>
+            </div>
+
+            <div class="goal-card">
+              <span class="goal-kicker">Primary Goal</span>
+              <h4 class="goal-title" id="primary-goal">Target: Lower Blood Pressure</h4>
+              <p class="goal-summary" id="goal-summary">Focus on the most changeable driver first so your next review has a clear, measurable objective.</p>
+            </div>
+
+            <div class="tips-card">
+              <span class="goal-kicker">Personalized Lifestyle Tips</span>
+              <ul class="action-tips">
+                <li><strong>Diet:</strong> <span id="tip-diet">Reduce high-sodium packaged foods and build more meals around fresh ingredients.</span></li>
+                <li><strong>Exercise:</strong> <span id="tip-exercise">Aim for regular moderate walking and increase duration gradually based on your tolerance.</span></li>
+                <li><strong>Stress Management:</strong> <span id="tip-stress">Add short breathing resets and protect recovery sleep to reduce daily cardiovascular strain.</span></li>
+              </ul>
+            </div>
+
+            <div class="forecast-card">
+              <div class="forecast-head">
+                <div>
+                  <span class="goal-kicker">Trend Forecast</span>
+                  <p class="forecast-copy" id="forecast-copy">If you reduce sodium, your 5-year risk could drop to 24%.</p>
+                </div>
+                <span class="forecast-badge">Illustrative What-If</span>
+              </div>
+              <div class="forecast-visual">
+                <svg class="forecast-chart" viewBox="0 0 320 170" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="forecast-grid-line" d="M24 28H300"></path>
+                  <path class="forecast-grid-line" d="M24 74H300"></path>
+                  <path class="forecast-grid-line" d="M24 120H300"></path>
+                  <path class="forecast-grid-line" d="M24 150H300"></path>
+                  <polyline class="forecast-line" id="forecast-line" points="24,96 116,88 208,76 300,64"></polyline>
+                  <circle class="forecast-point current" id="forecast-current-point" cx="24" cy="96" r="5"></circle>
+                  <circle class="forecast-point target" id="forecast-target-point" cx="300" cy="64" r="5"></circle>
+                </svg>
+                <div class="forecast-legend">
+                  <span id="forecast-current-label">Now: 37%</span>
+                  <span id="forecast-target-label">5-Year Scenario: 24%</span>
+                </div>
+              </div>
+
+              <div class="what-if-card">
+                <div class="what-if-head">
+                  <div>
+                    <span class="goal-kicker">Interactive Simulation</span>
+                    <p class="consult-copy">See how healthier BP, cholesterol, and exercise tolerance choices could influence the predicted risk without resubmitting the full form.</p>
+                  </div>
+                  <button class="secondary-btn" id="what-if-toggle" type="button">See Impact of Changes</button>
+                </div>
+                <div class="what-if-panel" id="what-if-panel" hidden>
+                  <div class="what-if-grid">
+                    <label class="mini-control">
+                      <span>Resting BP Scenario</span>
+                      <input type="range" class="slider" id="whatif-trestbps" min="90" max="200" value="130" step="1" />
+                      <strong id="whatif-trestbps-value">130 mmHg</strong>
+                    </label>
+                    <label class="mini-control">
+                      <span>Cholesterol Scenario</span>
+                      <input type="range" class="slider" id="whatif-chol" min="100" max="400" value="250" step="1" />
+                      <strong id="whatif-chol-value">250 mg/dL</strong>
+                    </label>
+                    <div class="mini-control">
+                      <span>Exercise Angina Scenario</span>
+                      <div class="mini-toggle-group">
+                        <button class="mini-toggle active" id="whatif-exang-no" type="button">No</button>
+                        <button class="mini-toggle" id="whatif-exang-yes" type="button">Yes</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="what-if-results">
+                    <div class="what-if-score">
+                      <span class="goal-kicker">Simulated Risk</span>
+                      <strong id="what-if-risk-value">37%</strong>
+                      <span id="what-if-risk-delta">No simulated change yet.</span>
+                    </div>
+                    <p class="what-if-note" id="what-if-note">Move the scenario controls to preview how healthier ranges may reduce the projected risk.</p>
+                    <button class="text-link" id="what-if-reset" type="button">Reset scenario</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="consult-card">
+              <div class="consult-head">
+                <div>
+                  <span class="goal-kicker">Medical Consultation Prep</span>
+                  <p class="consult-copy">Generate a doctor-ready PDF report with patient details, specific requirements, risk summary, actionable tips, and follow-up questions.</p>
+                </div>
+                <button class="doctor-report-btn" id="doctor-report-btn" type="button" disabled>Generate Doctor's Report</button>
+              </div>
+              <ol class="doctor-questions" id="doctor-questions">
+                <li>Which of my current metrics needs the fastest improvement?</li>
+                <li>What should I monitor at home before my next appointment?</li>
+                <li>Do these results change what follow-up testing I should consider?</li>
+              </ol>
+            </div>
+          </section>
+
+          <div class="fi-section result-item" id="fi-section">
+            <h3 class="section-heading">FEATURE IMPORTANCE</h3>
+            <p class="fi-subtext">Solid bars show your current risk contribution. Ghost bars show a healthier benchmark profile for a similar patient context.</p>
+            <div class="fi-chart-wrapper">
+              <canvas id="fi-chart"></canvas>
+            </div>
+            <p id="fi-summary" class="fi-summary"></p>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <p class="footer-text">AI Heart Disease Prediction System &middot; Secure patient workspace &middot; RandomForest ML Model</p>
+    </footer>
+  </div>
+
+  <script>
+    window.__PREDICTION_HISTORY__ = {{ prediction_history|tojson }};
+  </script>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

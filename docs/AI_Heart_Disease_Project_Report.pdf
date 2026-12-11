@@ -1,0 +1,895 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R 23 0 R 25 0 R 27 0 R 29 0 R] /Count 14 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 31 0 R /F2 32 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 5003 >>
+stream
+BT /F2 18 Tf 1 0 0 1 46 744 Tm (AI Heart Disease Prediction System - Project Report) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 720 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 712 Tm (Project Report PDF: [Download the PDF version]\(./docs/AI_Heart_Disease_Project_Report.pdf\)) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 698 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 690 Tm (Project Snapshot:) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 676 Tm (- Project Name: AI Heart Disease Prediction System) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 662 Tm (- Technology Stack: Flask, Python, SQLite, HTML, CSS, JavaScript, Chart.js, pandas, scikit-learn) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 648 Tm (- Machine Learning Model: RandomForestClassifier) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 634 Tm (- Dataset Used: UCI Heart Disease dataset with 303 records and 13 predictive attributes plus 1) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 620 Tm (target field) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 606 Tm (- Reported Test Accuracy: 83.61% using an 80:20 train-test split from `train_model.py`) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 592 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 584 Tm (This report is based on the current implemented system in `app.py`, `train_model.py`, `templates/`,) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 570 Tm (and `static/`.) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 556 Tm () Tj ET
+BT /F2 18 Tf 1 0 0 1 46 548 Tm (Chapter 1. Introduction) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 524 Tm () Tj ET
+BT /F2 14 Tf 1 0 0 1 46 516 Tm (1.1 Project Overview) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 496 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 488 Tm (The AI Heart Disease Prediction System is a full-stack web application designed to support early) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 474 Tm (cardiovascular risk screening through machine learning and guided digital reporting. The system) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 460 Tm (combines a predictive model, secure authentication, patient data entry, historical trend) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 446 Tm (visualization, what-if analysis, and downloadable PDF reporting inside one integrated interface.) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 432 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 424 Tm (The project accepts clinically relevant patient parameters such as age, chest pain type, resting) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 410 Tm (blood pressure, cholesterol, fasting blood sugar, ECG result, maximum heart rate, exercise angina,) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 396 Tm (ST depression, slope, major vessels, and thalassemia. After the patient data is submitted, the) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 382 Tm (system predicts the risk probability of heart disease, classifies the level of risk, stores the) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 368 Tm (prediction history, displays explainability insights, and generates a doctor-ready report.) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 354 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 346 Tm (The project was developed as a decision-support system rather than a replacement for professional) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 332 Tm (diagnosis. Its role is to assist patients, students, and healthcare-oriented users by presenting) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 318 Tm (risk information in a clear, interactive, and organized format.) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 304 Tm () Tj ET
+BT /F2 14 Tf 1 0 0 1 46 296 Tm (1.2 Purpose/Objective of Project) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 276 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 268 Tm (The main purpose of this project is to provide a secure, intelligent, and user-friendly platform) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 254 Tm (for heart disease risk prediction. The specific objectives are:) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 240 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 58 232 Tm (- To build a web-based heart disease prediction system using machine learning.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 218 Tm (- To provide secure user authentication through login, signup, and password reset workflow.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 204 Tm (- To collect patient clinical parameters through an organized intake form.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 190 Tm (- To generate risk probability and risk category in real time.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 176 Tm (- To display explainability, feature importance, and benchmark comparison so users can understand) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 162 Tm (the output.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 148 Tm (- To maintain historical prediction records for trend tracking.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 134 Tm (- To provide a simulated "what-if" analysis so users can observe how healthier choices may) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 120 Tm (influence risk.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 106 Tm (- To generate a downloadable PDF report for patient discussion and clinical handoff.) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 92 Tm () Tj ET
+BT /F2 14 Tf 1 0 0 1 46 84 Tm (1.3 Problems in Existing System) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 64 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 56 Tm (Many traditional and semi-digital approaches to heart disease screening suffer from the following) Tj ET
+BT /F1 9 Tf 1 0 0 1 46 30 Tm (AI Heart Disease Prediction System - Project Report - Page 1) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 6 0 R /Resources << /Font << /F1 31 0 R /F2 32 0 R >> >> >>
+endobj
+6 0 obj
+<< /Length 4673 >>
+stream
+BT /F1 10 Tf 1 0 0 1 46 744 Tm (problems:) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 730 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 58 722 Tm (- Manual assessment is time-consuming and depends heavily on individual interpretation.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 708 Tm (- Basic calculators often give only a one-time score and do not preserve user history.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 694 Tm (- Many existing tools are not secure and do not include user-based authentication.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 680 Tm (- Users often do not understand why a prediction is high or low because explainability is) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 666 Tm (missing.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 652 Tm (- Standard systems rarely provide personalized follow-up suggestions, comparative benchmarks, or) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 638 Tm (trend charts.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 624 Tm (- Existing academic prediction systems often ignore UI/UX quality and provide poor report) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 610 Tm (presentation.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 596 Tm (- Most simple predictors do not help users communicate results clearly with doctors through) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 582 Tm (structured reports.) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 568 Tm () Tj ET
+BT /F2 14 Tf 1 0 0 1 46 560 Tm (1.4 Solution of these Problems) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 540 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 532 Tm (This project addresses the above limitations through a combined software and machine learning) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 518 Tm (solution:) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 504 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 58 496 Tm (- A Random Forest machine learning model predicts the probability of heart disease using) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 482 Tm (structured clinical features.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 468 Tm (- A secure authentication layer protects user data and prediction history.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 454 Tm (- A guided patient intake form improves usability and reduces incorrect data entry.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 440 Tm (- Input validation, healthy-range indicators, and red-flag alerts improve safety and reliability.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 426 Tm (- Historical tracking stores risk results over time and visualizes them using charts.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 412 Tm (- Explainability cards and feature-importance graphs show the major drivers behind each result.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 398 Tm (- Interactive scenario simulation helps users understand how modified values may affect projected) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 384 Tm (risk.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 370 Tm (- A structured PDF report summarizes patient details, risk status, recommendations, and doctor) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 356 Tm (discussion points.) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 342 Tm () Tj ET
+BT /F2 14 Tf 1 0 0 1 46 334 Tm (1.5 Socio-Economic Benefits) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 314 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 306 Tm (The socio-economic benefits of this project are significant, especially in preventive healthcare) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 292 Tm (and digital accessibility:) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 278 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 58 270 Tm (- Early screening support can improve awareness of cardiovascular risk before severe disease) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 256 Tm (progression.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 242 Tm (- The system reduces the time required to organize patient information into a readable summary.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 228 Tm (- It provides a relatively low-cost software-based support tool compared to expensive diagnostic) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 214 Tm (workflows.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 200 Tm (- Patients can better understand their own risk and participate more actively in follow-up care.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 186 Tm (- Students and researchers can use the system as a learning tool for data science, medical) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 172 Tm (informatics, and full-stack development.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 158 Tm (- Rural or resource-constrained environments may benefit from lightweight, local, or semi-offline) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 144 Tm (deployment.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 130 Tm (- Structured reports can improve communication between patients and medical professionals.) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 116 Tm () Tj ET
+BT /F2 18 Tf 1 0 0 1 46 108 Tm (Chapter 2. System Analysis) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 84 Tm () Tj ET
+BT /F2 14 Tf 1 0 0 1 46 76 Tm (2.1 Introduction) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 56 Tm () Tj ET
+BT /F1 9 Tf 1 0 0 1 46 30 Tm (AI Heart Disease Prediction System - Project Report - Page 2) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 8 0 R /Resources << /Font << /F1 31 0 R /F2 32 0 R >> >> >>
+endobj
+8 0 obj
+<< /Length 3857 >>
+stream
+BT /F1 10 Tf 1 0 0 1 46 744 Tm (System analysis is the process of understanding the current problem, identifying user needs,) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 730 Tm (studying data requirements, and defining the structure of the proposed solution. In this project,) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 716 Tm (system analysis covered the medical data inputs, user workflow, security needs, machine learning) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 702 Tm (requirements, reporting requirements, and dashboard usability requirements.) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 688 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 680 Tm (The analysis stage helped define the system as a patient-oriented decision-support platform with) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 666 Tm (the following major modules:) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 652 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 58 644 Tm (- Authentication module) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 630 Tm (- Patient data intake module) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 616 Tm (- Prediction engine) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 602 Tm (- History and analytics module) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 588 Tm (- Report generation module) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 574 Tm () Tj ET
+BT /F2 14 Tf 1 0 0 1 46 566 Tm (2.2 Study of the System/Data Gathering Techniques) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 546 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 538 Tm (The system study and data gathering for this project relied on both software analysis and dataset) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 524 Tm (analysis.) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 510 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 502 Tm (The main techniques used were:) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 488 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 58 480 Tm (- Literature review of heart disease risk prediction concepts and digital health-support systems.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 466 Tm (- Study of the UCI Heart Disease dataset to understand the attributes, target classes, and) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 452 Tm (feature meaning.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 438 Tm (- Requirement analysis of a complete patient workflow including registration, prediction,) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 424 Tm (dashboard review, and report generation.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 410 Tm (- Observation of the shortcomings of static calculators that lack authentication, explainability,) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 396 Tm (and downloadable reports.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 382 Tm (- Functional decomposition of user needs into secure access, guided input, prediction, analytics,) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 368 Tm (and PDF output.) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 354 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 346 Tm (Data used for model training:) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 332 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 58 324 Tm (- Source: `dataset.csv`) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 310 Tm (- Total records: 303) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 296 Tm (- Predictive fields: 13) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 282 Tm (- Target field: 1 binary class column) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 268 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 260 Tm (Fields used in the model:) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 246 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 58 238 Tm (- age) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 224 Tm (- sex) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 210 Tm (- cp) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 196 Tm (- trestbps) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 182 Tm (- chol) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 168 Tm (- fbs) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 154 Tm (- restecg) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 140 Tm (- thalach) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 126 Tm (- exang) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 112 Tm (- oldpeak) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 98 Tm (- slope) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 84 Tm (- ca) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 70 Tm (- thal) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 56 Tm () Tj ET
+BT /F1 9 Tf 1 0 0 1 46 30 Tm (AI Heart Disease Prediction System - Project Report - Page 3) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 10 0 R /Resources << /Font << /F1 31 0 R /F2 32 0 R >> >> >>
+endobj
+10 0 obj
+<< /Length 4631 >>
+stream
+BT /F2 14 Tf 1 0 0 1 46 744 Tm (2.3 Process Models with Justification) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 724 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 716 Tm (The development of this system is best described by an Incremental and Prototyping-based process) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 702 Tm (model.) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 688 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 680 Tm (Justification:) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 666 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 58 658 Tm (- The project began with the machine learning prediction goal and then expanded incrementally) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 644 Tm (into authentication, dashboard management, and PDF reporting.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 630 Tm (- The user interface evolved through iterative improvement, especially for login/signup flow,) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 616 Tm (guided forms, trend tracking, and dashboard arrangement.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 602 Tm (- The dashboard features such as history chart, benchmark comparison, interactive simulation, and) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 588 Tm (report export fit well with an incremental delivery model.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 574 Tm (- A prototyping approach was useful because the project required repeated refinement of the user) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 560 Tm (experience and interface layout.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 546 Tm (- This process model is suitable for academic projects where requirements become clearer as) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 532 Tm (implementation progresses.) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 518 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 510 Tm (Therefore, the selected process approach can be summarized as:) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 496 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 58 488 Tm (- Requirement study) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 474 Tm (- Dataset analysis and model building) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 460 Tm (- Backend module development) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 446 Tm (- Frontend dashboard prototyping) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 432 Tm (- Integration and validation) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 418 Tm (- Refinement and reporting) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 404 Tm () Tj ET
+BT /F2 14 Tf 1 0 0 1 46 396 Tm (2.4 Feasibility Study) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 376 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 368 Tm (Feasibility study determines whether the project is practical, usable, affordable, and beneficial.) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 354 Tm () Tj ET
+BT /F2 12 Tf 1 0 0 1 46 346 Tm (2.4.1 Technical Feasibility) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 328 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 320 Tm (The project is technically feasible because:) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 306 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 58 298 Tm (- The application uses a lightweight Python Flask backend that is easy to build and deploy.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 284 Tm (- The machine learning model is based on scikit-learn, which is stable and well-supported.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 270 Tm (- SQLite provides a simple and sufficient local database for academic and small-scale deployment.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 256 Tm (- The frontend uses standard web technologies and does not require a heavy build pipeline.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 242 Tm (- Chart.js enables history visualization without complex analytics infrastructure.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 228 Tm (- PDF generation is handled directly in Python, so no separate reporting server is required.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 214 Tm (- The trained model artifact is stored locally in `heart_disease_model.pkl`, which simplifies) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 200 Tm (inference.) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 186 Tm () Tj ET
+BT /F2 12 Tf 1 0 0 1 46 178 Tm (2.4.2 Operational Feasibility) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 160 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 152 Tm (The project is operationally feasible because:) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 138 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 58 130 Tm (- The user workflow is clear: login, enter patient data, generate prediction, view dashboard, and) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 116 Tm (download report.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 102 Tm (- Form labels, tooltips, alerts, and range guidance improve user understanding.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 88 Tm (- Password reset and session management support real-world style system use.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 74 Tm (- The dashboard presents outputs in a structured order, making it practical for both learning and) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 60 Tm (demonstration.) Tj ET
+BT /F1 9 Tf 1 0 0 1 46 30 Tm (AI Heart Disease Prediction System - Project Report - Page 4) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 12 0 R /Resources << /Font << /F1 31 0 R /F2 32 0 R >> >> >>
+endobj
+12 0 obj
+<< /Length 4296 >>
+stream
+BT /F1 10 Tf 1 0 0 1 58 744 Tm (- The system can be operated by students, project evaluators, or general users with basic digital) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 730 Tm (literacy.) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 716 Tm () Tj ET
+BT /F2 12 Tf 1 0 0 1 46 708 Tm (2.4.3 Socio-Economic Feasibility) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 690 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 682 Tm (The project is socio-economically feasible because:) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 668 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 58 660 Tm (- It uses open-source frameworks and libraries, lowering software cost.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 646 Tm (- The hardware requirements are modest, so it can run on common student laptops or desktops.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 632 Tm (- It improves awareness and digital engagement in preventive healthcare.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 618 Tm (- It can be adapted for demonstrations, academic exhibitions, and training without requiring) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 604 Tm (expensive infrastructure.) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 590 Tm () Tj ET
+BT /F2 14 Tf 1 0 0 1 46 582 Tm (2.5 Checks & Validations) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 562 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 554 Tm (The system includes several checks and validations at both client side and server side.) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 540 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 532 Tm (Authentication validations:) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 518 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 58 510 Tm (- Mobile number must contain exactly 10 digits.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 496 Tm (- Password must have at least 8 characters.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 482 Tm (- Password must include uppercase, lowercase, numeric, and special characters.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 468 Tm (- Terms and Conditions must be accepted during signup.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 454 Tm (- Reset OTP must contain exactly 6 digits.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 440 Tm (- Reset codes expire after the configured validity period.) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 426 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 418 Tm (Prediction validations:) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 404 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 58 396 Tm (- Dashboard and prediction routes are accessible only after authentication.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 382 Tm (- Missing JSON payloads return proper error responses.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 368 Tm (- Invalid numeric inputs are detected and reported.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 354 Tm (- Only known clinical features are converted into the feature array for prediction.) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 340 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 332 Tm (User-interface validations:) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 318 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 58 310 Tm (- Sliders show normal range guidance.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 296 Tm (- Dangerous values trigger emergency warning alerts.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 282 Tm (- Historical data is updated only after successful prediction.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 268 Tm (- PDF generation is enabled only after a valid prediction has been completed.) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 254 Tm () Tj ET
+BT /F2 18 Tf 1 0 0 1 46 246 Tm (Chapter 3. Software & Hardware Requirement) Tj ET
+BT /F2 18 Tf 1 0 0 1 46 222 Tm (Specifications) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 198 Tm () Tj ET
+BT /F2 14 Tf 1 0 0 1 46 190 Tm (3.1 Introduction) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 170 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 162 Tm (This chapter defines the software and hardware environment required to develop, run, test, and) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 148 Tm (maintain the AI Heart Disease Prediction System. The project has been built using a Python-based) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 134 Tm (backend, browser-based frontend, local SQLite storage, and a scikit-learn machine learning model.) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 120 Tm () Tj ET
+BT /F2 14 Tf 1 0 0 1 46 112 Tm (3.2 Software Requirements) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 92 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 84 Tm (Primary software used in this project:) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 70 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 58 62 Tm (- Operating System: Windows 10/11 or any OS capable of running Python and Flask) Tj ET
+BT /F1 9 Tf 1 0 0 1 46 30 Tm (AI Heart Disease Prediction System - Project Report - Page 5) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 14 0 R /Resources << /Font << /F1 31 0 R /F2 32 0 R >> >> >>
+endobj
+14 0 obj
+<< /Length 4257 >>
+stream
+BT /F1 10 Tf 1 0 0 1 58 744 Tm (- Programming Language: Python 3.x) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 730 Tm (- Web Framework: Flask 3.1.2) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 716 Tm (- Data Handling Library: pandas 3.0.0) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 702 Tm (- Machine Learning Library: scikit-learn 1.8.0) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 688 Tm (- Database: SQLite) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 674 Tm (- Frontend Technologies: HTML5, CSS3, JavaScript \(ES6\)) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 660 Tm (- Chart Library: Chart.js) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 646 Tm (- Browser: Microsoft Edge, Google Chrome, or any modern browser) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 632 Tm () Tj ET
+BT /F2 12 Tf 1 0 0 1 46 624 Tm (3.2.1 Introduction of Front-End \(used to develop project\)) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 606 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 598 Tm (The front-end of the system is the visible part through which the user interacts with the project.) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 584 Tm (It was developed using standard web technologies: HTML for structure, CSS for visual styling, and) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 570 Tm (JavaScript for interactivity and dynamic data handling.) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 556 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 548 Tm (The frontend was designed as a modern dark-mode medical dashboard. It includes:) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 534 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 58 526 Tm (- Authentication pages) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 512 Tm (- Clinical intake forms) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 498 Tm (- Historical trend chart) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 484 Tm (- Risk insight cards) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 470 Tm (- What-if simulation panel) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 456 Tm (- PDF report trigger) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 442 Tm () Tj ET
+BT /F2 12 Tf 1 0 0 1 46 434 Tm (3.2.2 Front-End Features \(used in developing the project\)) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 416 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 408 Tm (Important front-end features in this system are:) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 394 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 58 386 Tm (- Responsive web layout) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 372 Tm (- Cyber-medical themed dashboard styling) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 358 Tm (- Login, signup, and forgot-password views) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 344 Tm (- Real-time slider-value synchronization) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 330 Tm (- Input range highlighting and healthy-zone indication) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 316 Tm (- Tooltips for clinical parameter explanation) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 302 Tm (- Trend chart using Chart.js) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 288 Tm (- Visual feature-importance chart) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 274 Tm (- Animated analysis overlay) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 260 Tm (- Interactive what-if simulation) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 246 Tm (- PDF download trigger from the dashboard) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 232 Tm (- Browser geolocation integration for nearby cardiologist search) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 218 Tm () Tj ET
+BT /F2 12 Tf 1 0 0 1 46 210 Tm (3.2.3 Introduction of Back-End \(used to develop project\)) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 192 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 184 Tm (The backend is responsible for authentication, data processing, prediction handling, history) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 170 Tm (storage, and PDF generation. It was developed in Python using the Flask framework.) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 156 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 148 Tm (The backend loads the trained Random Forest model from `heart_disease_model.pkl`, accepts patient) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 134 Tm (input from the frontend, converts the input into model-ready features, predicts the heart disease) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 120 Tm (probability, stores the result in SQLite, and returns data for dashboard rendering.) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 106 Tm () Tj ET
+BT /F2 12 Tf 1 0 0 1 46 98 Tm (3.2.4 Back-End Features \(used in developing the project\)) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 80 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 72 Tm (Important backend features are:) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 58 Tm () Tj ET
+BT /F1 9 Tf 1 0 0 1 46 30 Tm (AI Heart Disease Prediction System - Project Report - Page 6) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 16 0 R /Resources << /Font << /F1 31 0 R /F2 32 0 R >> >> >>
+endobj
+16 0 obj
+<< /Length 4600 >>
+stream
+BT /F1 10 Tf 1 0 0 1 58 744 Tm (- Route-based request handling using Flask) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 730 Tm (- Session-based login protection) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 716 Tm (- Secure password hashing using PBKDF2-HMAC-SHA256) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 702 Tm (- OTP-style password reset simulation) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 688 Tm (- SQLite-based persistence for users, password resets, and predictions) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 674 Tm (- Model loading through pickle) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 660 Tm (- Prediction probability calculation using `predict_proba\(\)`) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 646 Tm (- Risk label generation based on probability ranges) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 632 Tm (- Historical prediction retrieval and serialization) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 618 Tm (- PDF report generation through Python) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 604 Tm (- Backend validation and JSON error responses) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 590 Tm () Tj ET
+BT /F2 12 Tf 1 0 0 1 46 582 Tm (3.2.5 Justification for Choosing the Front-End & Back-End) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 564 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 556 Tm (Justification for front-end selection:) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 542 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 58 534 Tm (- HTML, CSS, and JavaScript are lightweight, widely supported, and easy to deploy.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 520 Tm (- The project does not need a complex frontend framework for the given scope.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 506 Tm (- Native JavaScript is sufficient for charts, simulation logic, and fetch-based API calls.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 492 Tm (- The chosen technologies give full design control and are suitable for academic demonstration.) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 478 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 470 Tm (Justification for backend selection:) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 456 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 58 448 Tm (- Flask integrates naturally with Python machine learning workflows.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 434 Tm (- Python is appropriate because model training and prediction are already implemented in Python.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 420 Tm (- SQLite is ideal for low-cost local persistence in a student project.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 406 Tm (- The backend remains simple, readable, and easy to maintain.) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 392 Tm () Tj ET
+BT /F2 14 Tf 1 0 0 1 46 384 Tm (3.3 Hardware Requirements) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 364 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 356 Tm (Recommended hardware requirements for development and execution:) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 342 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 58 334 Tm (- Processor: Intel Core i3/i5 or equivalent AMD processor) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 320 Tm (- RAM: Minimum 4 GB, recommended 8 GB) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 306 Tm (- Storage: Minimum 2 GB free space for project files, virtual environment, and artifacts) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 292 Tm (- Display: 1366 x 768 resolution or higher) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 278 Tm (- Network: Internet connection recommended for package installation, Google Fonts, CDN-based) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 264 Tm (Chart.js loading, and map search links) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 250 Tm () Tj ET
+BT /F2 18 Tf 1 0 0 1 46 242 Tm (Chapter 4. System Design) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 218 Tm () Tj ET
+BT /F2 14 Tf 1 0 0 1 46 210 Tm (4.1 Introduction) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 190 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 182 Tm (System design converts the analyzed requirements into structured components, workflows, database) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 168 Tm (entities, and implementation modules. In this project, system design includes data flow, database) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 154 Tm (design, module design, interface design, and implementation mapping.) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 140 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 132 Tm (The system architecture consists of:) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 118 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 58 110 Tm (- Presentation layer: HTML/CSS/JavaScript user interface) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 96 Tm (- Application layer: Flask routes, authentication logic, validation, history, and PDF generation) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 82 Tm (- Data layer: SQLite database for user and prediction storage) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 68 Tm (- Intelligence layer: Random Forest classification model for risk prediction) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 54 Tm () Tj ET
+BT /F1 9 Tf 1 0 0 1 46 30 Tm (AI Heart Disease Prediction System - Project Report - Page 7) Tj ET
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 18 0 R /Resources << /Font << /F1 31 0 R /F2 32 0 R >> >> >>
+endobj
+18 0 obj
+<< /Length 4746 >>
+stream
+BT /F2 14 Tf 1 0 0 1 46 744 Tm (4.2 Data Flow Diagram) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 724 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 716 Tm (The logical data flow of the system is shown below.) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 702 Tm () Tj ET
+BT /F1 9 Tf 1 0 0 1 54 694 Tm () Tj ET
+BT /F1 9 Tf 1 0 0 1 58 686 Tm (                    +----------------------+) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 675 Tm (                    |      User/Patient    |) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 664 Tm (                    +----------+-----------+) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 653 Tm (                               |) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 642 Tm (                               v) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 631 Tm (                    +----------------------+) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 620 Tm (                    | Authentication Layer |) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 609 Tm (                    | Login / Signup / OTP |) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 598 Tm (                    +----------+-----------+) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 587 Tm (                               |) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 576 Tm (                               v) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 565 Tm (                    +----------------------+) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 554 Tm (                    | Clinical Intake Form |) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 543 Tm (                    +----------+-----------+) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 532 Tm (                               |) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 521 Tm (                               v) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 510 Tm (                    +----------------------+) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 499 Tm (                    | Validation Engine    |) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 488 Tm (                    | Range + Format Check |) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 477 Tm (                    +----------+-----------+) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 466 Tm (                               |) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 455 Tm (                               v) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 444 Tm (                    +----------------------+) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 433 Tm (                    | Prediction API       |) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 422 Tm (                    | Flask /predict Route |) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 411 Tm (                    +-----+-----------+----+) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 400 Tm (                          |           |) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 389 Tm (                          |           v) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 378 Tm (                          |   +------------------+) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 367 Tm (                          |   | Random Forest ML |) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 356 Tm (                          |   | Model Inference  |) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 345 Tm (                          |   +------------------+) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 334 Tm (                          |) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 323 Tm (                          v) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 312 Tm (              +------------------------+) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 301 Tm (              | SQLite Prediction Data |) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 290 Tm (              +-----------+------------+) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 279 Tm (                          |) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 268 Tm (                          v) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 257 Tm (              +------------------------+) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 246 Tm (              | Dashboard Insights     |) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 235 Tm (              | Risk, History, Charts, |) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 224 Tm (              | Explainability, What-If|) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 213 Tm (              +-----------+------------+) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 202 Tm (                          |) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 191 Tm (                          v) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 180 Tm (              +------------------------+) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 169 Tm (              | PDF Report Generator   |) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 158 Tm (              +-----------+------------+) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 147 Tm (                          |) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 136 Tm (                          v) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 125 Tm (              +------------------------+) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 114 Tm (              | Downloaded Patient PDF |) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 103 Tm (              +------------------------+) Tj ET
+BT /F1 9 Tf 1 0 0 1 54 92 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 84 Tm () Tj ET
+BT /F2 14 Tf 1 0 0 1 46 76 Tm (4.3 E-R Diagram) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 56 Tm () Tj ET
+BT /F1 9 Tf 1 0 0 1 46 30 Tm (AI Heart Disease Prediction System - Project Report - Page 8) Tj ET
+endstream
+endobj
+19 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 20 0 R /Resources << /Font << /F1 31 0 R /F2 32 0 R >> >> >>
+endobj
+20 0 obj
+<< /Length 3985 >>
+stream
+BT /F1 10 Tf 1 0 0 1 46 744 Tm (The database design contains three major entities.) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 730 Tm () Tj ET
+BT /F1 9 Tf 1 0 0 1 54 722 Tm () Tj ET
+BT /F1 9 Tf 1 0 0 1 58 714 Tm (+-------------------+         +--------------------+) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 703 Tm (|       USERS       |         |   PASSWORD_RESETS  |) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 692 Tm (+-------------------+         +--------------------+) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 681 Tm (| id \(PK\)           |         | mobile \(PK\)        |) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 670 Tm (| full_name         |         | code               |) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 659 Tm (| mobile \(UNIQUE\)   |<------->| expires_at         |) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 648 Tm (| password_hash     |         | created_at         |) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 637 Tm (| created_at        |         +--------------------+) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 626 Tm (| updated_at        |) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 615 Tm (+---------+---------+) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 604 Tm (          |) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 593 Tm (          | 1 : M) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 582 Tm (          v) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 571 Tm (+--------------------+) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 560 Tm (|    PREDICTIONS     |) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 549 Tm (+--------------------+) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 538 Tm (| id \(PK\)            |) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 527 Tm (| user_id \(FK\)       |) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 516 Tm (| probability        |) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 505 Tm (| risk_label         |) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 494 Tm (| age                |) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 483 Tm (| trestbps           |) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 472 Tm (| chol               |) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 461 Tm (| thalach            |) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 450 Tm (| created_at         |) Tj ET
+BT /F1 9 Tf 1 0 0 1 58 439 Tm (+--------------------+) Tj ET
+BT /F1 9 Tf 1 0 0 1 54 428 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 420 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 412 Tm (Relationship summary:) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 398 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 58 390 Tm (- One user can have many predictions.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 376 Tm (- One mobile number can have at most one active password reset record at a time.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 362 Tm (- Prediction history is linked to the authenticated user.) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 348 Tm () Tj ET
+BT /F2 14 Tf 1 0 0 1 46 340 Tm (4.4 Database Description \(Normalized\)) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 320 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 312 Tm (The project uses a normalized SQLite database with three tables.) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 298 Tm () Tj ET
+BT /F2 12 Tf 1 0 0 1 46 290 Tm (`users`) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 272 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 264 Tm (Purpose:) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 250 Tm (- Stores registered user identity and credentials.) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 236 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 228 Tm (Fields:) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 214 Tm (- `id` - Primary key) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 200 Tm (- `full_name` - User name) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 186 Tm (- `mobile` - Unique 10-digit user identifier) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 172 Tm (- `password_hash` - Securely hashed password) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 158 Tm (- `created_at` - Account creation timestamp) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 144 Tm (- `updated_at` - Last update timestamp) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 130 Tm () Tj ET
+BT /F2 12 Tf 1 0 0 1 46 122 Tm (`password_resets`) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 104 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 96 Tm (Purpose:) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 82 Tm (- Stores one active OTP-style reset record per mobile number.) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 68 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 60 Tm (Fields:) Tj ET
+BT /F1 9 Tf 1 0 0 1 46 30 Tm (AI Heart Disease Prediction System - Project Report - Page 9) Tj ET
+endstream
+endobj
+21 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 22 0 R /Resources << /Font << /F1 31 0 R /F2 32 0 R >> >> >>
+endobj
+22 0 obj
+<< /Length 4269 >>
+stream
+BT /F1 10 Tf 1 0 0 1 58 744 Tm (- `mobile` - Primary key) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 730 Tm (- `code` - Reset code) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 716 Tm (- `expires_at` - Expiration time) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 702 Tm (- `created_at` - Record creation timestamp) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 688 Tm () Tj ET
+BT /F2 12 Tf 1 0 0 1 46 680 Tm (`predictions`) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 662 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 654 Tm (Purpose:) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 640 Tm (- Stores the user-wise prediction history for trend tracking.) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 626 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 618 Tm (Fields:) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 604 Tm (- `id` - Primary key) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 590 Tm (- `user_id` - Foreign key to `users.id`) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 576 Tm (- `probability` - Predicted risk percentage) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 562 Tm (- `risk_label` - Label such as Low Risk or High Risk) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 548 Tm (- `age` - Entered age at the time of prediction) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 534 Tm (- `trestbps` - Resting blood pressure) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 520 Tm (- `chol` - Cholesterol) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 506 Tm (- `thalach` - Maximum heart rate) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 492 Tm (- `created_at` - Prediction timestamp) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 478 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 470 Tm (Normalization view:) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 456 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 58 448 Tm (- First Normal Form \(1NF\): All fields are atomic and there are no repeating groups.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 434 Tm (- Second Normal Form \(2NF\): Each table has a simple primary key, so no partial dependency exists.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 420 Tm (- Third Normal Form \(3NF\): Non-key attributes depend only on the key and not on other non-key) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 406 Tm (attributes.) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 392 Tm () Tj ET
+BT /F2 14 Tf 1 0 0 1 46 384 Tm (4.5 Implementation \(Coding\)) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 364 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 356 Tm (The implementation has been organized across backend, frontend, templates, and model-training) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 342 Tm (files.) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 328 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 320 Tm (Main implementation files:) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 306 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 58 298 Tm (- `app.py` - Main Flask application, authentication logic, database logic, prediction routes, and) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 284 Tm (PDF generation) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 270 Tm (- `train_model.py` - Trains the Random Forest model and saves the artifact) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 256 Tm (- `dataset.csv` - Training dataset) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 242 Tm (- `templates/auth.html` - Authentication interface) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 228 Tm (- `templates/index.html` - Dashboard interface) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 214 Tm (- `static/auth.css`, `static/auth.js` - Authentication styling and behavior) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 200 Tm (- `static/styles.css`, `static/script.js` - Dashboard styling and interactivity) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 186 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 178 Tm (Important implementation highlights:) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 164 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 58 156 Tm (- User sessions are managed after successful login.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 142 Tm (- The dashboard route is protected using a login-required decorator.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 128 Tm (- Predictions are performed through the `/predict` API route.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 114 Tm (- History is fetched from SQLite and sent to the frontend for chart rendering.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 100 Tm (- The report is generated through `/report/pdf`.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 86 Tm (- The machine learning model is trained using a Random Forest classifier with 300 trees and tuned) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 72 Tm (parameters.) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 58 Tm (- The training script currently reports approximately 83.61% accuracy on the chosen test split.) Tj ET
+BT /F1 9 Tf 1 0 0 1 46 30 Tm (AI Heart Disease Prediction System - Project Report - Page 10) Tj ET
+endstream
+endobj
+23 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 24 0 R /Resources << /Font << /F1 31 0 R /F2 32 0 R >> >> >>
+endobj
+24 0 obj
+<< /Length 3308 >>
+stream
+BT /F1 10 Tf 1 0 0 1 46 744 Tm () Tj ET
+BT /F2 18 Tf 1 0 0 1 46 736 Tm (Chapter 5. Graphical User Interface Design) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 712 Tm () Tj ET
+BT /F2 14 Tf 1 0 0 1 46 704 Tm (5.1 Introduction) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 684 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 676 Tm (Graphical User Interface design plays a major role in the usability of this system. Since the) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 662 Tm (project is a medical decision-support tool, the interface must be informative, clean, modern, and) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 648 Tm (trustworthy. The implemented design follows a dark-mode cyber-medical aesthetic using neon cyan) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 634 Tm (highlights, glassmorphism panels, guided controls, and dashboard-style result presentation.) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 620 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 612 Tm (The GUI is divided into two broad parts:) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 598 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 58 590 Tm (- Authentication interface) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 576 Tm (- Prediction dashboard interface) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 562 Tm () Tj ET
+BT /F2 14 Tf 1 0 0 1 46 554 Tm (5.2 Input Forms) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 534 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 526 Tm (The system contains the following input forms:) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 512 Tm () Tj ET
+BT /F2 12 Tf 1 0 0 1 46 504 Tm (Authentication Input Forms) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 486 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 58 478 Tm (- Login Form) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 464 Tm (  - Mobile number) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 450 Tm (  - Password) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 436 Tm (  - Remember Me option) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 422 Tm (- Signup Form) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 408 Tm (  - Full name) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 394 Tm (  - Mobile number) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 380 Tm (  - Password) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 366 Tm (  - Terms and Conditions checkbox) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 352 Tm (- Forgot Password Form) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 338 Tm (  - Mobile number) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 324 Tm (  - Reset code) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 310 Tm (  - New password) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 296 Tm () Tj ET
+BT /F2 12 Tf 1 0 0 1 46 288 Tm (Patient Data Input Form) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 270 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 262 Tm (The patient intake form includes:) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 248 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 58 240 Tm (- Age) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 226 Tm (- Sex) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 212 Tm (- Chest pain type) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 198 Tm (- Resting blood pressure) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 184 Tm (- Cholesterol) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 170 Tm (- Fasting blood sugar) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 156 Tm (- Resting ECG) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 142 Tm (- Maximum heart rate) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 128 Tm (- Exercise angina) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 114 Tm (- ST depression) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 100 Tm (- ST slope) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 86 Tm (- Number of major vessels) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 72 Tm (- Thalassemia) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 58 Tm () Tj ET
+BT /F1 9 Tf 1 0 0 1 46 30 Tm (AI Heart Disease Prediction System - Project Report - Page 11) Tj ET
+endstream
+endobj
+25 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 26 0 R /Resources << /Font << /F1 31 0 R /F2 32 0 R >> >> >>
+endobj
+26 0 obj
+<< /Length 3785 >>
+stream
+BT /F1 10 Tf 1 0 0 1 46 744 Tm (Input-form design characteristics:) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 730 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 58 722 Tm (- Slider and numeric pairing for selected continuous values) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 708 Tm (- Toggle groups for binary choices) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 694 Tm (- Drop-down lists for categorical variables) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 680 Tm (- Tooltips for clinical explanation) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 666 Tm (- Healthy range indicators) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 652 Tm (- Emergency alert display when dangerous values are entered) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 638 Tm () Tj ET
+BT /F2 14 Tf 1 0 0 1 46 630 Tm (5.3 Output Forms) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 610 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 602 Tm (The output side of the dashboard includes:) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 588 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 58 580 Tm (- Risk probability card) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 566 Tm (- Risk label badge) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 552 Tm (- Confidence score card) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 538 Tm (- Explainability card) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 524 Tm (- Feature importance chart) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 510 Tm (- Historical trend chart) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 496 Tm (- Action plan and lifestyle recommendation section) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 482 Tm (- What-if simulation result) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 468 Tm (- Nearby cardiologist support panel) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 454 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 446 Tm (These outputs are designed to transform raw prediction data into understandable and actionable) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 432 Tm (information for the user.) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 418 Tm () Tj ET
+BT /F2 14 Tf 1 0 0 1 46 410 Tm (5.4 Reports) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 390 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 382 Tm (The system generates a downloadable PDF report after successful prediction. The report includes:) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 368 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 58 360 Tm (- Patient name and age) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 346 Tm (- Prediction summary) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 332 Tm (- Risk label and probability) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 318 Tm (- Model confidence) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 304 Tm (- Diagnostic drivers) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 290 Tm (- Specific follow-up requirements) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 276 Tm (- Lifestyle recommendations) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 262 Tm (- Trend forecast) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 248 Tm (- Questions for cardiologist) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 234 Tm (- Clinical input snapshot) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 220 Tm (- Report note) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 206 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 198 Tm (The PDF report improves project usefulness by converting the dashboard output into a structured) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 184 Tm (document suitable for review, printing, or discussion.) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 170 Tm () Tj ET
+BT /F2 18 Tf 1 0 0 1 46 162 Tm (Chapter 6. System Testing) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 138 Tm () Tj ET
+BT /F2 14 Tf 1 0 0 1 46 130 Tm (6.1 Introduction) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 110 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 102 Tm (System testing ensures that the software works correctly, handles incorrect inputs, preserves data) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 88 Tm (consistency, and produces reliable outputs. Since this project combines authentication, database) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 74 Tm (operations, machine learning inference, UI interaction, and PDF generation, testing was required at) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 60 Tm (multiple levels.) Tj ET
+BT /F1 9 Tf 1 0 0 1 46 30 Tm (AI Heart Disease Prediction System - Project Report - Page 12) Tj ET
+endstream
+endobj
+27 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 28 0 R /Resources << /Font << /F1 31 0 R /F2 32 0 R >> >> >>
+endobj
+28 0 obj
+<< /Length 4503 >>
+stream
+BT /F1 10 Tf 1 0 0 1 46 744 Tm () Tj ET
+BT /F2 14 Tf 1 0 0 1 46 736 Tm (6.2 Testing Strategies) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 716 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 708 Tm (The following strategies are relevant to this system:) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 694 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 58 686 Tm (- Unit testing for validation and helper functions) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 672 Tm (- Functional testing for login, signup, reset, prediction, history, and PDF workflow) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 658 Tm (- Integration testing between frontend, Flask routes, SQLite, and model inference) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 644 Tm (- UI testing for forms, charts, overlays, and responsive layout) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 630 Tm (- Validation testing for wrong or incomplete inputs) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 616 Tm (- Security-oriented testing for authentication protection and password rules) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 602 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 594 Tm (Representative test areas:) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 580 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 58 572 Tm (- Signup rejects invalid mobile numbers and weak passwords) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 558 Tm (- Login rejects incorrect credentials) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 544 Tm (- Protected routes return authentication errors when the session is absent) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 530 Tm (- Prediction endpoint rejects missing or invalid payloads) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 516 Tm (- Dashboard displays result cards only after successful prediction) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 502 Tm (- History chart updates after prediction storage) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 488 Tm (- PDF downloads correctly after report generation request) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 474 Tm () Tj ET
+BT /F2 14 Tf 1 0 0 1 46 466 Tm (6.3 Testing Approach Adopted) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 446 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 438 Tm (The adopted testing approach for this project is a combination of manual functional testing, route) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 424 Tm (validation, and syntax verification.) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 410 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 402 Tm (Approach used:) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 388 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 58 380 Tm (- Backend route testing through Flask request flow) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 366 Tm (- Form validation testing on login, signup, reset, and patient intake) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 352 Tm (- Browser-based testing of dashboard workflow and output updates) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 338 Tm (- Database verification of stored users and predictions) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 324 Tm (- Syntax checks for Python and JavaScript files) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 310 Tm (- Model training validation through `train_model.py`) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 296 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 288 Tm (Observed implementation-level checks used during development:) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 274 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 58 266 Tm (- `python -m py_compile app.py`) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 252 Tm (- `node --check static/script.js`) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 238 Tm (- `node --check static/auth.js`) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 224 Tm (- model retraining and evaluation through `train_model.py`) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 210 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 46 202 Tm (The chosen approach is appropriate for an academic project of this scale. For future expansion, the) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 188 Tm (system can be strengthened with automated unit tests, API tests, model-evaluation metrics such as) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 174 Tm (precision and recall, and browser automation tests.) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 160 Tm () Tj ET
+BT /F2 18 Tf 1 0 0 1 46 152 Tm (Bibliography) Tj ET
+BT /F1 10 Tf 1 0 0 1 46 128 Tm () Tj ET
+BT /F1 10 Tf 1 0 0 1 58 120 Tm (1. UCI Machine Learning Repository. Heart Disease Dataset. Available at:) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 106 Tm (https://archive.ics.uci.edu/dataset/45/heart+disease) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 92 Tm (2. Flask Documentation. Available at: https://flask.palletsprojects.com/) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 78 Tm (3. scikit-learn Documentation. RandomForestClassifier. Available at: https://scikit-) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 64 Tm (learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html) Tj ET
+BT /F1 9 Tf 1 0 0 1 46 30 Tm (AI Heart Disease Prediction System - Project Report - Page 13) Tj ET
+endstream
+endobj
+29 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 30 0 R /Resources << /Font << /F1 31 0 R /F2 32 0 R >> >> >>
+endobj
+30 0 obj
+<< /Length 431 >>
+stream
+BT /F1 10 Tf 1 0 0 1 58 744 Tm (4. pandas Documentation. Available at: https://pandas.pydata.org/) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 730 Tm (5. SQLite Documentation. Available at: https://www.sqlite.org/docs.html) Tj ET
+BT /F1 10 Tf 1 0 0 1 58 716 Tm (6. Chart.js Documentation. Available at: https://www.chartjs.org/docs/latest/) Tj ET
+BT /F1 9 Tf 1 0 0 1 46 30 Tm (AI Heart Disease Prediction System - Project Report - Page 14) Tj ET
+endstream
+endobj
+31 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+32 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 33
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000210 00000 n 
+0000000348 00000 n 
+0000005403 00000 n 
+0000005541 00000 n 
+0000010266 00000 n 
+0000010404 00000 n 
+0000014313 00000 n 
+0000014452 00000 n 
+0000019136 00000 n 
+0000019276 00000 n 
+0000023625 00000 n 
+0000023765 00000 n 
+0000028075 00000 n 
+0000028215 00000 n 
+0000032868 00000 n 
+0000033008 00000 n 
+0000037807 00000 n 
+0000037947 00000 n 
+0000041985 00000 n 
+0000042125 00000 n 
+0000046447 00000 n 
+0000046587 00000 n 
+0000049948 00000 n 
+0000050088 00000 n 
+0000053926 00000 n 
+0000054066 00000 n 
+0000058622 00000 n 
+0000058762 00000 n 
+0000059245 00000 n 
+0000059316 00000 n 
+trailer
+<< /Size 33 /Root 1 0 R >>
+startxref
+59392
+%%EOF

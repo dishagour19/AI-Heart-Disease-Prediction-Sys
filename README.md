@@ -641,3 +641,6 @@ The chosen approach is appropriate for an academic project of this scale. For fu
          
 
 author - https://github.com/dishagour19
+## License
+This project is licensed under the MIT License.
+See the [LICENSE](LICENSE) file for details.
